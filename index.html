@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Notiz öffnen</title>
+<style>
+:root{color-scheme:light dark}
+body{font:17px/1.5 -apple-system,system-ui,sans-serif;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center}
+main{padding:24px;max-width:32rem}
+a{display:inline-block;margin-top:12px;padding:12px 20px;border-radius:10px;background:#6d4aff;color:#fff;text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<p id="t">Diese Seite öffnet Notizen in Obsidian.</p>
+<a id="a" hidden>In Obsidian öffnen</a>
+</main>
+<script>
+// Adresse: …/#<Vault>/<Notiz>. Was hinter # steht, bleibt im Browser und wird nicht übertragen.
+// Geöffnet wird ausschließlich obsidian://open, nie eine andere Adresse.
+function oeffnen() {
+  var teil = location.hash.slice(1), i = teil.indexOf('/');
+  if (i < 1 || i === teil.length - 1) return;
+  var vault, notiz;
+  try { vault = decodeURIComponent(teil.slice(0, i)); notiz = decodeURIComponent(teil.slice(i + 1)); } catch (e) { return; }
+  var ziel = 'obsidian://open?vault=' + encodeURIComponent(vault) + '&file=' + encodeURIComponent(notiz);
+  document.getElementById('t').textContent = notiz.split('/').pop();
+  var a = document.getElementById('a');
+  a.href = ziel;
+  a.hidden = false;
+  location.href = ziel;
+}
+window.addEventListener('hashchange', oeffnen);
+oeffnen();
+</script>
+</body>
+</html>
